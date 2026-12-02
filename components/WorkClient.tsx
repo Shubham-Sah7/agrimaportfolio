@@ -33,23 +33,25 @@ export function WorkClient() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-black px-(--grid-margin) pt-[8.5svh] landscape:pt-[11svh] pb-[10svh]">
-      {/* Display Header: Proof [ WORK ] Agrima */}
-      <div className="flex items-center justify-between w-full leading-[0.8] tracking-normal select-none">
-        <h1 className="text-[16svw] landscape:text-[13.5svw] font-bold">
+    <div className="min-h-screen bg-white text-black px-(--grid-margin) pt-[84px] sm:pt-[96px] lg:pt-[11svh] pb-[10svh]">
+      {/* Display Header: Proof [ MY WORK ] Work */}
+      <div className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 w-full leading-[0.82] tracking-normal select-none">
+        <h1 className="text-[12vw] sm:text-[13.5svw] font-bold">
           Proof
         </h1>
-        <span className="text-details landscape:text-small-p tracking-tight uppercase px-3 whitespace-nowrap">
-          [ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; MY WORK
-          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ]
+        <span className="text-[11px] sm:text-details lg:text-small-p tracking-tight uppercase px-1.5 sm:px-3 whitespace-nowrap">
+          <span className="sm:hidden">[ MY WORK ]</span>
+          <span className="hidden sm:inline">
+            [ &nbsp;&nbsp;&nbsp;&nbsp; MY WORK &nbsp;&nbsp;&nbsp;&nbsp; ]
+          </span>
         </span>
-        <span className="text-[16svw] landscape:text-[13.5svw] font-bold">
+        <span className="text-[12vw] sm:text-[13.5svw] font-bold">
           Work
         </span>
       </div>
 
       {/* Category Filter Tabs */}
-      <div className="mt-[3svh] flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-black/10">
+      <div className="mt-6 sm:mt-[3svh] flex flex-wrap items-center justify-between gap-x-4 gap-y-2 pb-4 border-b border-black/10">
         {WORK_CATEGORIES.map((cat) => {
           const isActive = selected === cat.id;
           return (
@@ -57,7 +59,7 @@ export function WorkClient() {
               key={cat.id}
               type="button"
               onClick={() => selectCategory(cat.id)}
-              className={`text-xbig-p tracking-tight uppercase transition-colors ${
+              className={`text-[14px] sm:text-xbig-p tracking-tight uppercase transition-colors ${
                 isActive
                   ? "font-bold text-black"
                   : "font-normal text-[#B8B8B8] hover:text-black"
@@ -70,7 +72,7 @@ export function WorkClient() {
       </div>
 
       {/* Case Studies Grid */}
-      <div className="mt-[3.5svh] grid grid-cols-1 sm:grid-cols-2 landscape:grid-cols-3 gap-[14px] landscape:gap-[20px]">
+      <div className="mt-6 sm:mt-[3.5svh] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-[18px] lg:gap-[20px]">
         {filtered.map((item) => (
           <ProofCard key={item.id} item={item} />
         ))}

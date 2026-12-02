@@ -4,6 +4,7 @@ export interface TestimonialItem {
   id: string;
   pillar: Exclude<PillarSlug, "all">;
   name: string;
+  avatarSrc?: string;
   context: string;
   role: string;
   reachBadge: string;
@@ -21,7 +22,15 @@ export interface ServicePillar {
   summary: string;
   proofLabel: string;
   proofIds: string[];
+  previewSrc: string;
+  previewMetric: string;
+  previewFit?: "cover" | "contain";
   testimonial: TestimonialItem;
+}
+
+export interface ProofOfWorkGalleryItem {
+  src: string;
+  caption: string;
 }
 
 export interface ProofOfWorkItem {
@@ -37,6 +46,10 @@ export interface ProofOfWorkItem {
   executionHighlights: string[];
   deliverables: string[];
   accentColor: string;
+  imageSrc?: string;
+  imageFit?: "cover" | "contain";
+  gallery?: ProofOfWorkGalleryItem[];
+  liveUrl?: { label: string; href: string };
 }
 
 export interface AiStackTool {
@@ -50,34 +63,33 @@ export interface AiStackTool {
 export const PORTFOLIO_COPY = {
   name: "Agrima Dwivedi",
   brandMark: "AGRIMA",
-  titleTag: "Agrima Dwivedi | A Tasteful Marketer",
+  titleTag: "Agrima Dwivedi | Brand & Growth Strategy",
   heroHeadlineLine1: "A Tasteful",
   heroHeadlineLine2: "Marketer",
-  heroAltHeadline: "You built something great. Let’s make sure people know about it.",
-  heroLeadBold: "YOU BUILT SOMETHING GREAT. LET’S MAKE SURE PEOPLE KNOW ABOUT IT.",
+  heroAltHeadline: "Growth, positioning & brand storytelling.",
+  heroLeadBold: "GROWTH, POSITIONING & BRAND STORYTELLING.",
   heroBody:
-    "YOU DON’T NEED CLAUDE MAX TO TELL YOUR BRAND’S STORY TO THE WORLD. YOU NEED A TASTEFUL MARKETER WHO UNDERSTANDS USER FUNNELS AND HELPS YOUR BRAND GET DISCOVERED, REMEMBERED, AND LOVED.",
+    "HELPING AMBITIOUS TEAMS TURN SHARP STRATEGY AND NARRATIVE INTO LASTING DEMAND.",
   heroCta: "MY WORK",
-  heroBracketLeft: "My marketing brain",
-  heroBracketRight: "+ AI. In that order.",
+  heroBracketLeft: "Positioning",
+  heroBracketRight: "Stories that compound.",
 
   philosophy: {
     eyebrow: "Work of a lifetime",
     lead: "There’s work that pays the bills, and there is work that gives your life meaning.",
     contrast:
-      "Work that pays the bills makes you get out of bed in the morning. Work of a lifetime makes you dedicate your nights and weekends.",
-    closing: "It flows more than it forces. It’s personal more than productive.",
-    bioHeadline:
-      "I’M AGRIMA — MY LIFE’S WORK IS GETTING PEOPLE AND BRANDS DISCOVERED.",
+      "Work that pays the bills makes you get out of bed. Work of a lifetime claims your nights and weekends.",
+    closing: "It flows more than it forces. Personal more than productive.",
+    bioHeadline: "I’M AGRIMA — I HELP GOOD BRANDS STAND OUT AND GROW.",
     bioLead:
-      "YOU BUILT SOMETHING BEAUTIFUL. I’D LOVE TO BRING IT IN FRONT OF MORE PEOPLE, CONSISTENTLY AND TASTEFULLY.",
+      "STRATEGY, NARRATIVE, AND DISTRIBUTION FOR TEAMS WITH SOMETHING REAL TO SAY.",
     bioBody:
-      "I WORK WITH PEOPLE WHO HAVE SOMETHING REAL TO SAY AND JUST NEED HELP SAYING IT WELL.",
-    whatILoveTitle: "WHAT I LOVE:",
+      "FOR BRANDS WHO VALUE TASTE OVER NOISE.",
+    whatILoveTitle: "WHAT I LOVE",
     whatILove: [
       {
         num: "01",
-        text: "SUSTAINABLE GROWTH OVER MONTHS (I’M NOT A GROWTH HACKER)",
+        text: "SUSTAINABLE GROWTH OVER MONTHS",
       },
       {
         num: "02",
@@ -85,7 +97,7 @@ export const PORTFOLIO_COPY = {
       },
       {
         num: "03",
-        text: "COMMUNICATION AND MUTUAL RESPECT",
+        text: "COMMUNICATION & MUTUAL RESPECT",
       },
     ],
   },
@@ -93,9 +105,7 @@ export const PORTFOLIO_COPY = {
   aiStackIntro: {
     headline: "My marketing brain + AI. In that order.",
     paragraphs: [
-      "I work out what a brand needs to grow. I look at the data, find where the leaks are, and build a strategy around them.",
-      "I’ve grown businesses for 3 years before AI, so I know what I’m doing.",
-      "AI comes in to execute faster, but slop never makes the cut.",
+      "Positioning and strategy lead every decision — built across 3+ years of organic growth work. AI speeds up the craft without diluting voice.",
     ],
     footerTag: "+ ALWAYS LEARNING ABOUT NEW TOOLS!",
   },
@@ -113,29 +123,29 @@ export const AI_STACK: AiStackTool[] = [
   {
     index: "01",
     tool: "ChatGPT",
-    role: "for copywriting",
-    note: "Rapid hook iteration, messaging variants, and sharp editorial polish guided by real positioning.",
+    role: "Copywriting",
+    note: "Sharper hooks & messaging variants.",
     tag: "COPYWRITING",
   },
   {
     index: "02",
     tool: "Claude",
-    role: "for strategy",
-    note: "Funnel leak synthesis, ICP narrative structuring, and deep positioning architecture.",
+    role: "Strategy",
+    note: "Funnel diagnostics & ICP narrative.",
     tag: "STRATEGY",
   },
   {
     index: "03",
     tool: "Claude Design",
-    role: "for graphics",
-    note: "Campaign visual layouts, editorial graphics, and cohesive brand artifacts without template fatigue.",
+    role: "Graphics",
+    note: "Editorial visuals with zero template noise.",
     tag: "GRAPHICS",
   },
   {
     index: "04",
-    tool: "Hydrogen (Gemini)",
-    role: "for interactive elements",
-    note: "Interactive web experiences, launch microsites, and living prototypes that feel unforgettable.",
+    tool: "Hydrogen",
+    role: "Interactive",
+    note: "Living prototypes & interactive launches.",
     tag: "INTERACTIVE",
   },
 ];
@@ -145,6 +155,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
     id: "shreyans",
     pillar: "get-found",
     name: "Shreyans Sancheti",
+    avatarSrc: "/images/people/shreyans-sancheti.jpg",
     context: "on Growth Consulting Sessions",
     role: "Forbes 30u30, Asia · Founder, Linkrunner.io",
     reachBadge: "32.4K\nLinkedIn",
@@ -163,6 +174,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
     id: "yashvi",
     pillar: "make-your-case",
     name: "Yashvi Dhruv",
+    avatarSrc: "/images/people/yashvi-dhruv.jpg",
     context: "on Bluelearn’s PR Video",
     role: "Network Lead @Offline Air",
     reachBadge: "13.2K\nTwitter",
@@ -177,6 +189,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
     id: "siddhartha",
     pillar: "make-it-loved",
     name: "Siddhartha Kathpalia",
+    avatarSrc: "/images/people/siddhartha-kathpalia.jpg",
     context: "on our recent viral post",
     role: "AirBnb Superhost, ex-PMM Mentor on GrowthSchool, Limca Record Holder for India’s Largest Crossword",
     reachBadge: "12.7K\nLinkedIn",
@@ -192,24 +205,28 @@ export const SERVICE_PILLARS: ServicePillar[] = [
     number: "01",
     slug: "get-found",
     title: "01 / Get Found",
-    headline: "Get discovered on Google and AI search.",
+    headline: "Get discovered on Google & AI search.",
     capabilities: ["SEO & GEO", "Search Strategy", "Lead & Revenue Growth"],
-    summary:
-      "I help you improve your visibility and get you more leads and revenue.",
+    summary: "Compounding search visibility turned into qualified pipeline.",
     proofLabel: "Traffic case studies",
     proofIds: ["traffic-case-studies"],
+    previewSrc: "/images/work/traffic-gsc-blog.jpg",
+    previewMetric: "9.78M IMPRESSIONS · 38.4K CLICKS",
+    previewFit: "contain",
     testimonial: TESTIMONIALS[0],
   },
   {
     number: "02",
     slug: "make-your-case",
     title: "02 / Make Your Case",
-    headline:
-      "Make it easy for people to understand what you do and what value you can add to their life.",
+    headline: "Clarify what you do and why it matters.",
     capabilities: ["Positioning", "Websites", "Landing pages"],
-    summary: "I build your positioning, copy, and other messaging assets.",
+    summary: "Sharp messaging, conversion copy, and launch narratives.",
     proofLabel: "BL PR video, GFF Landing Page",
     proofIds: ["bl-pr-video", "gff-landing-page"],
+    previewSrc: "/images/work/gff-landing-page.png",
+    previewMetric: "DIAMOND PARTNER · 27K PR VIDEO",
+    previewFit: "cover",
     testimonial: TESTIMONIALS[1],
   },
   {
@@ -224,10 +241,12 @@ export const SERVICE_PILLARS: ServicePillar[] = [
       "Packaging",
       "Creative direction",
     ],
-    summary:
-      "I work with you to understand the why behind the brand, and help you build memorable experiences around it.",
+    summary: "Memorable physical & digital brand worlds around your story.",
     proofLabel: "GFF booth, merch, newsletter, LinkedIn growth",
     proofIds: ["gff-booth-merch", "newsletter-system", "linkedin-growth"],
+    previewSrc: "/images/work/gff-merch-totes.png",
+    previewMetric: "GFF BOOTH & SWAG · 180K LINKEDIN",
+    previewFit: "cover",
     testimonial: TESTIMONIALS[2],
   },
 ];
@@ -236,43 +255,63 @@ export const PROOF_OF_WORK: ProofOfWorkItem[] = [
   {
     id: "traffic-case-studies",
     title: "Traffic Case Studies",
-    shortLabel: "SEO & GEO · SEARCH STRATEGY",
+    shortLabel: "9.78M IMPRESSIONS · US SEO & AI",
     pillar: "get-found",
     pillarLabel: "01 / GET FOUND",
     badgeText: "01",
     tags: ["SEO & GEO", "Search Strategy", "Lead & Revenue Growth"],
     summary:
-      "Full-funnel search architecture designed to capture high-intent buyers across traditional Google search and AI answer engines (GEO), turning discovery into qualified pipeline.",
+      "Built an organic US blog and search engine that outlasted campaign budgets — reaching 9.78M impressions & 38.4K clicks on the blog, 4.5M impressions across US web pages, and compounding AI search (GA) & inbound lead growth.",
     funnelDiagnosis:
-      "Audit search intent gaps, diagnose where high-intent organic visitors drop before conversion, and align content clusters with commercial product triggers.",
+      "Audit search intent gaps, diagnose where high-intent organic visitors drop before conversion, and align content clusters with commercial product triggers across Google and AI engines.",
     executionHighlights: [
-      "Built topical authority maps covering bottom-of-funnel comparisons, category education, and AI-citation-ready structured pages.",
-      "Paired technical hygiene with human-first editorial copy so pages rank and convert without reading like AI slop.",
-      "Connected search landing pages directly to clear lead capture and demo/trial paths.",
+      "Scaled US blog content to 9.78M impressions & 38.4K clicks (0.4% CTR, avg position 8.3 in Google Search Console).",
+      "Drove 4.5M impressions & 9.14K clicks across US commercial website SEO while compounding AI Traffic (GA) MoM through Mar 2026.",
+      "Turned organic discovery into a sharp Jan–Mar surge in monthly website lead generation.",
     ],
     deliverables: [
       "SEO & GEO Opportunity Audit",
       "Search Intent & Funnel Mapping",
-      "High-Converting Editorial Content System",
+      "US Blog & Lead Content System",
     ],
     accentColor: "#0012FF",
+    imageSrc: "/images/work/traffic-gsc-blog.jpg",
+    imageFit: "contain",
+    gallery: [
+      {
+        src: "/images/work/traffic-gsc-blog.jpg",
+        caption: "US Blog SEO (6 months GSC) — 9.78M impressions · 38.4K clicks · 8.3 avg position",
+      },
+      {
+        src: "/images/work/traffic-gsc-site.jpg",
+        caption: "US Website SEO (6 months GSC) — 4.5M impressions · 9.14K clicks",
+      },
+      {
+        src: "/images/work/traffic-ai-mom.jpg",
+        caption: "AI Traffic (GA) MoM — consistent compounding growth from Jan to Mar 2026",
+      },
+      {
+        src: "/images/work/traffic-leads-mom.jpg",
+        caption: "MoM Leads Growth from website — sharp Jan–Mar qualified lead surge",
+      },
+    ],
   },
   {
     id: "bl-pr-video",
     title: "BL PR Video",
-    shortLabel: "POSITIONING · STORYTELLING",
+    shortLabel: "27K VIEWS · POSITIONING & SCRIPT",
     pillar: "make-your-case",
     pillarLabel: "02 / MAKE YOUR CASE",
     badgeText: "02",
     tags: ["Positioning", "PR Narrative", "Creative Direction"],
     summary:
-      "Crafted the core narrative arc and script direction for Bluelearn’s PR announcement video — making the brand’s mission unmistakably clear and emotionally resonant.",
+      "Scripted Bluelearn’s most-watched video (27K+ views) — crafting a human narrative arc and brand story that made people understand the mission and actually stay.",
     funnelDiagnosis:
       "Early-stage community & product launches often fail because they lead with features instead of the human tension they solve.",
     executionHighlights: [
-      "Distilled complex product & community value into a crisp, memorable opening hook.",
+      "Distilled complex product & community value into a crisp, memorable opening hook that earned 27K views.",
       "Aligned pacing, visual storytelling cues, and spoken copy for maximum organic shareability.",
-      "Highlighted by Yashvi Dhruv (Network Lead @Offline Air · 13.2K on Twitter).",
+      "Highlighted by Yashvi Dhruv (CMO, Bluelearn · 13.2K on Twitter).",
     ],
     deliverables: [
       "Narrative Positioning & Script",
@@ -280,101 +319,198 @@ export const PROOF_OF_WORK: ProofOfWorkItem[] = [
       "Social Distribution Cutdowns",
     ],
     accentColor: "#000000",
+    imageSrc: "/images/work/bl-pr-video.png",
+    imageFit: "cover",
+    gallery: [
+      {
+        src: "/images/work/bl-pr-video.png",
+        caption: "Bluelearn’s most-watched brand story video — 27K views on YouTube",
+      },
+      {
+        src: "/images/work/brand-video-veo3.png",
+        caption: "Signzy GFF Veo 3 campaign film — \"Now? trust lives in ones and zeros\"",
+      },
+    ],
+    liveUrl: {
+      label: "WATCH ON YOUTUBE",
+      href: "https://youtu.be/Paeq1zyeDFA?si=LU4E4dNsj5IGXHMn",
+    },
   },
   {
     id: "gff-landing-page",
     title: "GFF Landing Page",
-    shortLabel: "POSITIONING · LANDING PAGES",
+    shortLabel: "DIAMOND PARTNER · SIGNZY GFF",
     pillar: "make-your-case",
     pillarLabel: "02 / MAKE YOUR CASE",
     badgeText: "02",
     tags: ["Positioning", "Websites", "Landing Pages"],
     summary:
-      "Designed messaging hierarchy, above-the-fold clarity, and conversion-focused landing page copy for Global Fintech Fest (GFF) presence — turning event curiosity into booked conversations.",
+      "Designed campaign positioning, Renaissance art direction, and conversion copy for Signzy’s Global Fintech Fest (GFF) Diamond Partner landing page — turning event curiosity into booked RSVP meetings.",
     funnelDiagnosis:
-      "Event visitors scan in seconds; vague taglines lose prospects before they reach the CTA.",
+      "Event visitors scan in seconds; generic enterprise fintech taglines lose prospects before they reach the RSVP CTA.",
     executionHighlights: [
-      "Rewrote value proposition so visitors immediately grasp what the product does and why it matters.",
-      "Structured proof points, objection-handling copy, and frictionless lead capture.",
-      "Maintained visual and tonal restraint so the brand felt confident and credible.",
+      "Paired Renaissance-painted visual identity with unmistakable above-the-fold fintech positioning.",
+      "Structured proof points, meeting RSVP conversion flow, and event storytelling for Diamond Partner visibility.",
+      "Unified online campaign copy seamlessly with physical GFF booth signage and merchandise.",
     ],
     deliverables: [
-      "Landing Page Wireframe & Copy",
-      "Positioning Hierarchy",
-      "Event Funnel Conversion Flow",
+      "Campaign Landing Page & Copy",
+      "Visual Positioning Direction",
+      "Event RSVP Conversion Flow",
     ],
     accentColor: "#0012FF",
+    imageSrc: "/images/work/gff-landing-page.png",
+    imageFit: "cover",
+    gallery: [
+      {
+        src: "/images/work/gff-landing-page.png",
+        caption: "Signzy Global Fintech Fest 2025 Diamond Partner campaign landing page",
+      },
+      {
+        src: "/images/work/ai-robots-editorial.jpg",
+        caption: "Editorial illustration supporting fintech & AI storytelling",
+      },
+    ],
+    liveUrl: {
+      label: "VISIT SIGNZY GFF",
+      href: "https://www.signzy.com/global-fintech-fest",
+    },
   },
   {
     id: "gff-booth-merch",
     title: "GFF Booth & Merch",
-    shortLabel: "EVENTS · PACKAGING · DIRECTION",
+    shortLabel: "PM MODI VISIT · RENAISSANCE SWAG",
     pillar: "make-it-loved",
     pillarLabel: "03 / MAKE IT LOVED",
     badgeText: "03",
     tags: ["Events", "Packaging", "Creative Direction"],
     summary:
-      "Translated brand philosophy into a physical world at GFF — from booth visual direction and tactile copy moments to custom merch people actually wanted to wear and keep.",
+      "Turned Signzy’s Global Fintech Fest booth into a physical magnet — a booth so compelling Prime Minister Narendra Modi stopped by, paired with Renaissance fintech totes & tee merch attendees actually lined up for.",
     funnelDiagnosis:
       "Most conference booths blend into generic roll-up banners and forgettable swag that ends up in hotel bins.",
     executionHighlights: [
-      "Directed booth spatial copy and visual focal points to pull foot traffic naturally.",
-      "Designed merch and packaging moments as physical extensions of the brand story.",
-      "Created share-worthy physical touchpoints that sparked organic social mentions.",
+      "Directed Signzy’s GFF 2024 & 2025 booth storytelling where PM Narendra Modi visited on the expo floor.",
+      "Wrote sharp fintech copy for Renaissance totes & merch (\"Trust issues? We got you.\", \"Fraud proof & fabulous\", \"Nothing Fake\").",
+      "Extended campaign hooks across card sleeves (\"Slide into Privacy\") and illuminated spatial signage.",
     ],
     deliverables: [
       "Booth Creative Direction & Signage",
-      "Custom Branded Merch Concepting",
-      "Tactile Packaging & Experience Design",
+      "Custom Renaissance Tote & Merch Swag",
+      "Tactile Event Packaging",
     ],
     accentColor: "#000000",
+    imageSrc: "/images/work/gff-merch-totes.png",
+    imageFit: "cover",
+    gallery: [
+      {
+        src: "/images/work/gff-merch-totes.png",
+        caption: "Renaissance-era art, fintech copy, and the conference tote people lined up for",
+      },
+      {
+        src: "/images/work/gff-booth-pm.png",
+        caption: "Signzy at Global Fintech Fest 2024 — booth visited by PM Narendra Modi",
+      },
+      {
+        src: "/images/work/gff-booth-wide.jpg",
+        caption: "Signzy GFF booth — \"The global standard for digital trust.\"",
+      },
+      {
+        src: "/images/work/gff-booth-3d.png",
+        caption: "Isometric 3D Renaissance booth direction mockup",
+      },
+    ],
+    liveUrl: {
+      label: "VIEW GFF SWAG POST",
+      href: "https://x.com/TeamSignzy/status/1976194405645361309?s=20",
+    },
   },
   {
     id: "newsletter-system",
     title: "Newsletter System",
-    shortLabel: "BRAND PHILOSOPHY · RETENTION",
+    shortLabel: "52.92% OPEN · SHARK TANK ISSUE",
     pillar: "make-it-loved",
     pillarLabel: "03 / MAKE IT LOVED",
     badgeText: "03",
     tags: ["Brand Philosophy", "Campaigns", "Editorial Retention"],
     summary:
-      "Built an editorial newsletter voice and recurring cadence that audiences look forward to opening — deepening trust over months rather than burning list goodwill.",
+      "Wrote Bakarmax’s most-read newsletter issue around their Shark Tank India moment (\"Swimming With The Sharks\"), and built a monthly US fintech digest achieving a 52.92% open rate and 11.55% CTR.",
     funnelDiagnosis:
-      "Newsletters fail when every send feels automated or purely transactional.",
+      "Newsletters fail when every send feels automated or purely transactional instead of worth reading.",
     executionHighlights: [
-      "Defined a distinct, personal editorial POV rooted in the brand’s real perspective.",
-      "Balanced storytelling, product moments, and thoughtful curation with high read-through flow.",
+      "Turned Bakarmax’s Shark Tank appearance into the most-read issue in the publication’s history.",
+      "Maintained a 52.92% open rate & 11.55% CTR on monthly US dispatches like \"The Paradox of Trust\" and \"Compliance Cut\".",
+      "Balanced sharp visual infographics with personal, culturally aware storytelling.",
     ],
     deliverables: [
-      "Editorial Voice & Format Architecture",
-      "Recurring Campaign Calendar",
-      "Subscriber Retention Loops",
+      "Editorial Voice & Issue Architecture",
+      "Data-Backed Infographic Newsletters",
+      "High-Retention Distribution Cadence",
     ],
     accentColor: "#0012FF",
+    imageSrc: "/images/work/newsletter-bakarmax.png",
+    imageFit: "contain",
+    gallery: [
+      {
+        src: "/images/work/newsletter-bakarmax.png",
+        caption: "Bakarmax — \"Swimming With The Sharks\" (most-read issue in Bakarmax's history)",
+      },
+      {
+        src: "/images/work/newsletter-paradox-us.jpg",
+        caption: "Monthly US Newsletter — 52.92% open rate · 11.55% CTR (\"The Paradox of Trust\")",
+      },
+      {
+        src: "/images/work/newsletter-compliance-cut.jpg",
+        caption: "Compliance Cut — broadsheet regulatory brief for US fintech readers",
+      },
+    ],
+    liveUrl: {
+      label: "READ SHARK TANK ISSUE",
+      href: "https://mailchi.mp/bakarmax.com/swimming-with-the-sharks",
+    },
   },
   {
     id: "linkedin-growth",
     title: "LinkedIn Growth",
-    shortLabel: "CAMPAIGNS · VIRAL DISTRIBUTION",
+    shortLabel: "180K PRESENCE · 1.4M IMPRESSIONS",
     pillar: "make-it-loved",
     pillarLabel: "03 / MAKE IT LOVED",
     badgeText: "03",
     tags: ["Campaigns", "Brand Philosophy", "Organic Distribution"],
     summary:
-      "Strategic LinkedIn positioning and narrative posts that broke out organically — pairing founder personality with sharp strategic hooks rather than recycled engagement bait.",
+      "Grew a C-suite B2B LinkedIn presence to 180K with 1.4M+ impressions and 15,272 reactions — pairing taste-first storytelling, Veo 3 campaign films, and cultural timing over recycled engagement bait.",
     funnelDiagnosis:
-      "Most feeds look identical because teams optimize for algorithm tricks over genuine point of view.",
+      "Most B2B feeds look identical because teams optimize for algorithm tricks over genuine point of view.",
     executionHighlights: [
-      "Identified stories and cultural hooks worth stopping the scroll for.",
-      "Sparked high-signal organic reach praised by Siddhartha Kathpalia (12.7K on LinkedIn).",
-      "Turned passive feed impressions into inbound conversations and long-term brand affinity.",
+      "Generated 1,427,972 impressions, 15,272 reactions, 587 comments, and 99 reposts (Apr '25 – Apr '26).",
+      "Shipped Signzy’s Veo 3 GFF campaign film (\"Now? trust lives in ones and zeros\" · ~200 likes) built to feel deeply human.",
+      "Earned organic breakout praise from C-suite readers and operators including Siddhartha Kathpalia.",
     ],
     deliverables: [
-      "Founder & Brand Content Strategy",
-      "Viral Post Architecture & Copywriting",
-      "Sustainable Distribution Playbook",
+      "B2B LinkedIn Strategy & Copywriting",
+      "AI-Assisted Campaign Video Direction",
+      "Sustainable Distribution System",
     ],
     accentColor: "#0012FF",
+    imageSrc: "/images/work/linkedin-analytics.png",
+    imageFit: "contain",
+    gallery: [
+      {
+        src: "/images/work/linkedin-analytics.png",
+        caption: "LinkedIn Analytics (Apr '25 – Apr '26) — 1,427,972 impressions · 15,272 reactions · 180K C-suite B2B audience",
+      },
+      {
+        src: "/images/work/brand-video-veo3.png",
+        caption: "Signzy GFF Veo 3 campaign film — \"Now? trust lives in ones and zeros\"",
+      },
+      {
+        src: "/images/work/deepfake-scanner.jpg",
+        caption: "Visual storytelling asset for digital trust & identity verification campaigns",
+      },
+    ],
+    liveUrl: {
+      label: "VIEW SIGNZY LINKEDIN",
+      href: "https://www.linkedin.com/company/teamsignzy/",
+    },
   },
 ];
 
@@ -389,49 +525,49 @@ export const RESUME_SECTIONS = [
   {
     label: "IDENTITY:",
     paragraphs: [
-      "AGRIMA DWIVEDI — A TASTEFUL MARKETER.",
-      "SOMEONE WHO UNDERSTANDS USER FUNNELS AND HELPS YOUR BRAND GET DISCOVERED, REMEMBERED, AND LOVED.",
+      "AGRIMA DWIVEDI — BRAND & GROWTH STRATEGIST.",
+      "TURNING POSITIONING, ORGANIC SEARCH, AND BRAND STORYTELLING INTO LASTING MARKET DEMAND.",
     ],
   },
   {
     label: "TRACK RECORD:",
     paragraphs: [
-      "3+ YEARS GROWING BUSINESSES BEFORE THE AI WAVE — FUNNEL DIAGNOSTICS, SEO & GEO SEARCH STRATEGY, POSITIONING, LANDING PAGES, BRAND CAMPAIGNS, EVENTS, PACKAGING, AND CREATIVE DIRECTION.",
+      "3+ YEARS GROWING TECH AND CONSUMER BRANDS ACROSS SEO & GEO SEARCH STRATEGY, POSITIONING, LAUNCH FILMS, EVENTS, PACKAGING, AND EDITORIAL RETENTION.",
       "TRUSTED BY FOUNDERS & OPERATORS INCLUDING SHREYANS SANCHETI (FORBES 30U30 ASIA, LINKRUNNER.IO), YASHVI DHRUV (OFFLINE AIR / BLUELEARN), AND SIDDHARTHA KATHPALIA.",
     ],
   },
   {
     label: "01 / GET FOUND:",
     paragraphs: [
-      "GET DISCOVERED ON GOOGLE AND AI SEARCH.",
-      "SEO & GEO · SEARCH STRATEGY · LEAD & REVENUE GROWTH — IMPROVING VISIBILITY TO DRIVE QUALIFIED LEADS AND COMPOUNDING REVENUE.",
+      "SEARCH VISIBILITY ON GOOGLE AND AI ENGINES.",
+      "SEO & GEO · SEARCH STRATEGY · LEAD & REVENUE GROWTH — COMPOUNDING ORGANIC PIPELINE AND EDITORIAL AUTHORITY.",
     ],
   },
   {
     label: "02 / MAKE YOUR CASE:",
     paragraphs: [
-      "MAKE IT EASY FOR PEOPLE TO UNDERSTAND WHAT YOU DO AND WHAT VALUE YOU ADD TO THEIR LIFE.",
-      "POSITIONING · WEBSITES · LANDING PAGES · PR NARRATIVES (BLUELEARN PR VIDEO, GFF LANDING PAGE).",
+      "CLARITY IN POSITIONING, WEBSITES, AND LAUNCH NARRATIVES.",
+      "MESSAGING ARCHITECTURE · LANDING PAGES · PR STORYTELLING (BLUELEARN PR VIDEO, SIGNZY GFF CAMPAIGN).",
     ],
   },
   {
     label: "03 / MAKE IT LOVED:",
     paragraphs: [
-      "GIVE PEOPLE SOMETHING TO REMEMBER YOU BY.",
-      "BRAND PHILOSOPHY · CAMPAIGNS · EVENTS · PACKAGING · CREATIVE DIRECTION (GFF BOOTH, MERCH, NEWSLETTER, LINKEDIN GROWTH).",
+      "BRAND WORLDS PEOPLE REMEMBER AND TALK ABOUT.",
+      "CREATIVE DIRECTION · EVENTS · MERCHANDISE · NEWSLETTERS · LINKEDIN DISTRIBUTION (GFF BOOTH, BAKARMAX, SIGNZY).",
     ],
   },
   {
-    label: "MARKETING BRAIN + AI:",
+    label: "STACK & PROCESS:",
     paragraphs: [
-      "CHATGPT FOR COPYWRITING · CLAUDE FOR STRATEGY · CLAUDE DESIGN FOR GRAPHICS · HYDROGEN (GEMINI) FOR INTERACTIVE ELEMENTS.",
-      "I LOOK AT THE DATA, FIND WHERE THE LEAKS ARE, AND BUILD A STRATEGY AROUND THEM. AI COMES IN TO EXECUTE FASTER — SLOP NEVER MAKES THE CUT.",
+      "CHATGPT FOR COPYWRITING · CLAUDE FOR STRATEGY · CLAUDE DESIGN FOR GRAPHICS · HYDROGEN (GEMINI) FOR INTERACTIVE BUILDS.",
+      "STRATEGY AND BRAND VOICE LEAD EVERY CAMPAIGN — AI ACCELERATES PRODUCTION.",
     ],
   },
   {
-    label: "WHAT I LOVE:",
+    label: "WHAT I VALUE:",
     paragraphs: [
-      "SUSTAINABLE GROWTH OVER MONTHS (I’M NOT A GROWTH HACKER) · PEOPLE-FIRST INDUSTRIES · COMMUNICATION AND MUTUAL RESPECT.",
+      "SUSTAINABLE GROWTH OVER MONTHS · PEOPLE-FIRST INDUSTRIES · CLEAR COMMUNICATION AND MUTUAL RESPECT.",
     ],
   },
 ];
@@ -445,7 +581,7 @@ export const TASTE_MODE_STICKERS = [
     border: "#0012FF",
   },
   {
-    text: "NO AI SLOP",
+    text: "STORYTELLING",
     sub: "TASTE FIRST",
     bg: "#000000",
     fg: "#FFFFFF",
@@ -466,29 +602,29 @@ export const TASTE_MODE_STICKERS = [
     border: "#0012FF",
   },
   {
-    text: "URBAN DICTIONARY:",
-    sub: "A TASTEFUL MARKETER",
+    text: "BRAND VOICE:",
+    sub: "SHARP & HUMAN",
     bg: "#E8E8E8",
     fg: "#000000",
     border: "#000000",
   },
   {
-    text: "MY MARKETING BRAIN",
-    sub: "+ AI. IN THAT ORDER.",
+    text: "GROWTH",
+    sub: "+ POSITIONING",
     bg: "#0012FF",
     fg: "#FFFFFF",
     border: "#0012FF",
   },
   {
-    text: "DISCOVERED",
-    sub: "REMEMBERED · LOVED",
+    text: "9.78M REACH",
+    sub: "180K B2B LINKEDIN",
     bg: "#FFFFFF",
     fg: "#000000",
     border: "#000000",
   },
   {
-    text: "3+ YRS PRE-AI",
-    sub: "REAL FUNNELS",
+    text: "3+ YRS GROWTH",
+    sub: "ORGANIC DEMAND",
     bg: "#000000",
     fg: "#FFFFFF",
     border: "#000000",

@@ -1,12 +1,18 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import gsap from "gsap";
 import { useKaro } from "./KaroContext";
 import { PillButton } from "./PillButton";
-import { AgrimaWordmark, BrutArrowSvg } from "@/lib/karo-svgs";
+import { AgrimaMarkSvg, AgrimaWordmark, BrutArrowSvg } from "@/lib/karo-svgs";
 import { PORTFOLIO_COPY } from "@/lib/agrima-data";
+import {
+  CAT_REACTIONS,
+  playCatChirp,
+  triggerCatBounce,
+} from "@/lib/cat-reactions";
 
 export function KaroHeader() {
   const pathname = usePathname();
@@ -20,7 +26,14 @@ export function KaroHeader() {
     isMobileMenuOpen,
     toggleMobileMenu,
     closeMobileMenu,
+    setCursorHoverLabel,
   } = useKaro();
+
+  const headerCatRef = useRef<HTMLButtonElement>(null);
+  const headerCatAudioRef = useRef<AudioContext | null>(null);
+  const headerCatTimerRef = useRef<number | null>(null);
+  const [headerCatBubble, setHeaderCatBubble] = useState<string | null>(null);
+  const [headerCatCount, setHeaderCatCount] = useState(0);
 
   const [formState, setFormState] = useState({
     name: "",
@@ -33,6 +46,37 @@ export function KaroHeader() {
   useEffect(() => {
     closeMobileMenu();
   }, [pathname, closeMobileMenu]);
+
+  useEffect(() => {
+    return () => {
+      if (headerCatTimerRef.current) {
+        window.clearTimeout(headerCatTimerRef.current);
+      }
+    };
+  }, []);
+
+  const handleHeaderCatClick = () => {
+    const nextCount = headerCatCount + 1;
+    setHeaderCatCount(nextCount);
+    const msg =
+      nextCount % 5 === 0
+        ? `×${nextCount} HAPPY!`
+        : CAT_REACTIONS[nextCount % CAT_REACTIONS.length];
+
+    setHeaderCatBubble(msg);
+    if (headerCatTimerRef.current) {
+      window.clearTimeout(headerCatTimerRef.current);
+    }
+    headerCatTimerRef.current = window.setTimeout(() => {
+      setHeaderCatBubble(null);
+    }, 1150);
+
+    playCatChirp(headerCatAudioRef, 2);
+    triggerCatBounce(headerCatRef.current, nextCount, {
+      hopY: 12,
+      tiltDeg: nextCount % 2 === 0 ? -15 : 15,
+    });
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -47,18 +91,53 @@ export function KaroHeader() {
 
   return (
     <>
-      <header className="fixed z-100 left-(--grid-margin) top-[1.25svh] right-(--grid-margin) flex justify-between items-center text-small-p landscape:text-details landscape:top-[2.05svh] pointer-events-none">
-        {/* Left: Brand Wordmark */}
-        <Link
-          href="/"
-          aria-label="Agrima Dwivedi Home"
-          className="pointer-events-auto block w-max bg-white/75 backdrop-blur-[4px] px-1 py-0.5 rounded-full"
-        >
-          <AgrimaWordmark color="#000000" className="text-[12px] landscape:text-[0.88svw]" />
-        </Link>
+      <header className="fixed z-100 left-0 top-0 right-0 px-(--grid-margin) py-3 lg:pt-[2.05svh] lg:pb-5 bg-white/95 backdrop-blur-md border-b border-black/10 lg:border-b-0 lg:backdrop-blur-none lg:bg-transparent lg:bg-gradient-to-b lg:from-white/95 lg:via-white/80 lg:to-transparent flex justify-between items-center text-[12px] sm:text-small-p lg:text-details pointer-events-none">
+        {/* Left: Brand Wordmark + Interactive Header Cat */}
+        <div className="pointer-events-auto flex items-center gap-[0.16em] text-[12px] lg:text-[0.88svw] px-1 py-0.5">
+          <Link
+            href="/"
+            aria-label="Agrima Dwivedi Home"
+            className="block w-max leading-[0.8] focus-visible:outline-2 focus-visible:outline-[#0012FF]"
+          >
+            <AgrimaWordmark color="#000000" showCat={false} />
+          </Link>
+
+          <div className="relative flex items-center justify-center">
+            {headerCatBubble && (
+              <span className="pointer-events-none absolute top-full mt-1.5 left-0 sm:left-1/2 sm:-translate-x-1/2 bg-[#0012FF] text-white text-[10px] font-bold uppercase tracking-tight px-2.5 py-0.5 rounded-full whitespace-nowrap shadow-md z-50">
+                {headerCatBubble}
+              </span>
+            )}
+            <button
+              ref={headerCatRef}
+              type="button"
+              aria-label="Pet header cat mascot"
+              onClick={handleHeaderCatClick}
+              onMouseEnter={(e) => {
+                setCursorHoverLabel("BOOP");
+                gsap.to(e.currentTarget, {
+                  scale: 1.15,
+                  duration: 0.2,
+                  overwrite: "auto",
+                });
+              }}
+              onMouseLeave={(e) => {
+                setCursorHoverLabel(null);
+                gsap.to(e.currentTarget, {
+                  scale: 1,
+                  duration: 0.25,
+                  overwrite: "auto",
+                });
+              }}
+              className="p-0.5 cursor-pointer rounded-full focus-visible:outline-2 focus-visible:outline-[#0012FF] origin-center"
+            >
+              <AgrimaMarkSvg color="#000000" className="w-[1.5em] h-[1.5em]" />
+            </button>
+          </div>
+        </div>
 
         {/* Center Navigation (Exact 4 items requested by user) */}
-        <nav className="hidden landscape:block pointer-events-auto">
+        <nav className="hidden lg:block pointer-events-auto">
           <ul className="flex items-center gap-[0.45em]">
             <li>
               <PillButton href="/#services">SERVICES</PillButton>
@@ -76,13 +155,13 @@ export function KaroHeader() {
         </nav>
 
         {/* Right Actions (Desktop) */}
-        <div className="hidden landscape:flex items-center gap-[0.45em] pointer-events-auto">
+        <div className="hidden lg:flex items-center gap-[0.45em] pointer-events-auto">
           <PillButton href="/work">MY WORK</PillButton>
           <PillButton href="/resume">RESUME</PillButton>
         </div>
 
-        {/* Right Actions (Mobile Portrait) */}
-        <div className="flex landscape:hidden items-center gap-[0.45em] pointer-events-auto">
+        {/* Right Actions (Mobile) */}
+        <div className="flex lg:hidden items-center gap-[0.45em] pointer-events-auto">
           <PillButton href="/work">WORK</PillButton>
           <PillButton onClick={toggleMobileMenu}>
             {isMobileMenuOpen ? "CLOSE" : "MENU"}
@@ -103,7 +182,7 @@ export function KaroHeader() {
           onClick={closeProof}
         />
         {activeProof && (
-          <aside className="fixed top-0 right-0 bottom-0 z-10 w-full landscape:w-1/2 bg-white text-black border-l border-black/20 overflow-y-auto shadow-2xl px-(--grid-margin) pt-[2.2svh] pb-[5svh]">
+          <aside className="fixed top-0 right-0 bottom-0 z-10 w-full md:w-[75vw] lg:w-1/2 bg-white text-black border-l border-black/20 overflow-y-auto shadow-2xl px-(--grid-margin) pt-[2.2svh] pb-[5svh]">
             <div className="sticky top-0 z-20 flex items-center justify-between bg-white/95 backdrop-blur-sm pb-4 border-b border-black/15">
               <span className="text-details tracking-tight uppercase font-bold text-[#0012FF]">
                 [ {activeProof.pillarLabel} ]
@@ -136,6 +215,47 @@ export function KaroHeader() {
                   ))}
                 </div>
               </div>
+
+              {(activeProof.gallery?.length || activeProof.imageSrc) && (
+                <div>
+                  <p className="text-details font-bold tracking-tight uppercase mb-3">
+                    [ CAMPAIGN VISUALS &amp; PROOF ]
+                  </p>
+                  <div
+                    className={`grid gap-3 ${
+                      (activeProof.gallery?.length ?? 1) > 1
+                        ? "grid-cols-1 sm:grid-cols-2"
+                        : "grid-cols-1"
+                    }`}
+                  >
+                    {(activeProof.gallery && activeProof.gallery.length > 0
+                      ? activeProof.gallery
+                      : [
+                          {
+                            src: activeProof.imageSrc!,
+                            caption: activeProof.title,
+                          },
+                        ]
+                    ).map((media) => (
+                      <figure
+                        key={media.src}
+                        className="border border-black/15 bg-[#FAFAFA] overflow-hidden"
+                      >
+                        <div className="aspect-[16/10] w-full bg-white flex items-center justify-center overflow-hidden">
+                          <img
+                            src={media.src}
+                            alt={media.caption}
+                            className="w-full h-full object-contain"
+                          />
+                        </div>
+                        <figcaption className="px-3 py-2 border-t border-black/10 text-[12px] leading-snug text-black/80 tracking-tight">
+                          {media.caption}
+                        </figcaption>
+                      </figure>
+                    ))}
+                  </div>
+                </div>
+              )}
 
               <div className="border border-black/15 p-5 bg-[#FAFAFA]">
                 <p className="text-details font-bold tracking-tight uppercase text-[#0012FF] mb-2">
@@ -178,7 +298,7 @@ export function KaroHeader() {
                 <p className="text-details font-bold tracking-tight uppercase mb-3">
                   [ KEY DELIVERABLES ]
                 </p>
-                <div className="grid grid-cols-1 landscape:grid-cols-3 gap-2">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
                   {activeProof.deliverables.map((del) => (
                     <div
                       key={del}
@@ -191,13 +311,25 @@ export function KaroHeader() {
               </div>
 
               <div className="pt-4 border-t border-black/15 flex flex-wrap items-center justify-between gap-3">
-                <PillButton
-                  href="/work"
-                  onClick={closeProof}
-                  className="text-details"
-                >
-                  VIEW ALL PROOF OF WORK
-                </PillButton>
+                <div className="flex flex-wrap items-center gap-2">
+                  <PillButton
+                    href="/work"
+                    onClick={closeProof}
+                    className="text-details"
+                  >
+                    VIEW ALL PROOF OF WORK
+                  </PillButton>
+                  {activeProof.liveUrl && (
+                    <PillButton
+                      href={activeProof.liveUrl.href}
+                      external
+                      className="text-details"
+                    >
+                      <span>{activeProof.liveUrl.label}</span>
+                      <BrutArrowSvg className="w-[11px] h-[11px]" />
+                    </PillButton>
+                  )}
+                </div>
                 <PillButton
                   variant="solid-blue"
                   onClick={() => {
@@ -229,7 +361,7 @@ export function KaroHeader() {
         />
         <aside
           aria-label="Talk to Agrima"
-          className="fixed top-0 right-0 bottom-0 z-10 w-full landscape:w-[38vw] bg-white text-[#0012FF] border-l border-[#0012FF] px-(--grid-margin) pt-[2svh] pb-[3svh] flex flex-col justify-between overflow-y-auto transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
+          className="fixed top-0 right-0 bottom-0 z-10 w-full md:w-[70vw] lg:w-[38vw] bg-white text-[#0012FF] border-l border-[#0012FF] px-(--grid-margin) pt-5 lg:pt-[2svh] pb-8 lg:pb-[3svh] flex flex-col justify-between overflow-y-auto transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
           style={{
             transform: isTalkDrawerOpen ? "translateX(0%)" : "translateX(100%)",
           }}
@@ -244,7 +376,7 @@ export function KaroHeader() {
               <PillButton
                 variant="solid-blue"
                 onClick={closeTalkDrawer}
-                className="text-small-p landscape:text-details shrink-0"
+                className="text-[12px] sm:text-small-p lg:text-details shrink-0"
               >
                 CLOSE
               </PillButton>
@@ -284,7 +416,11 @@ export function KaroHeader() {
 
             <form onSubmit={handleSubmit} className="mt-7 space-y-4 text-black">
               <input
+                id="talk-name"
+                name="name"
                 type="text"
+                autoComplete="name"
+                aria-label="Your Name"
                 placeholder="Your Name"
                 value={formState.name}
                 onChange={(e) =>
@@ -293,7 +429,11 @@ export function KaroHeader() {
                 className="w-full border-b border-black py-2.5 text-small-p tracking-tight bg-transparent focus:outline-none placeholder:text-black/45"
               />
               <input
+                id="talk-email"
+                name="email"
                 type="email"
+                autoComplete="email"
+                aria-label="Email address"
                 required
                 placeholder="Email*"
                 value={formState.email}
@@ -303,7 +443,11 @@ export function KaroHeader() {
                 className="w-full border-b border-black py-2.5 text-small-p tracking-tight bg-transparent focus:outline-none placeholder:text-black/45"
               />
               <input
+                id="talk-brand"
+                name="brand"
                 type="text"
+                autoComplete="url"
+                aria-label="Brand or Website URL"
                 placeholder="Brand / Website URL"
                 value={formState.brand}
                 onChange={(e) =>
@@ -312,6 +456,9 @@ export function KaroHeader() {
                 className="w-full border-b border-black py-2.5 text-small-p tracking-tight bg-transparent focus:outline-none placeholder:text-black/45"
               />
               <textarea
+                id="talk-message"
+                name="message"
+                aria-label="Project details"
                 rows={4}
                 placeholder="What are you building & what help do you need? (Get Found / Make Your Case / Make It Loved)"
                 value={formState.message}
@@ -330,7 +477,7 @@ export function KaroHeader() {
                   <PillButton
                     type="submit"
                     variant="solid-blue"
-                    className="w-full text-small-p landscape:text-cta-m"
+                    className="w-full text-[13px] sm:text-small-p lg:text-cta-m"
                     innerClassName="w-full py-[0.45em]"
                   >
                     SEND NOTE
@@ -361,7 +508,7 @@ export function KaroHeader() {
 
       {/* Mobile Fullscreen Menu Drawer */}
       <div
-        className={`fixed inset-0 z-99 bg-white text-black px-(--grid-margin) pt-[10svh] pb-[4svh] flex flex-col justify-between landscape:hidden transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+        className={`fixed inset-0 z-99 bg-white text-black px-(--grid-margin) pt-[76px] sm:pt-[84px] pb-8 overflow-y-auto flex flex-col justify-between gap-6 lg:hidden transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
           isMobileMenuOpen
             ? "translate-y-0 pointer-events-auto"
             : "-translate-y-full pointer-events-none"
@@ -420,11 +567,11 @@ export function KaroHeader() {
           </PillButton>
         </nav>
 
-        <div className="flex justify-center py-4">
+        <div className="flex justify-center py-2">
           <img
             src="/img/star-Footer.png"
             alt=""
-            className="karo-footer-star w-[8.5svw] h-auto"
+            className="karo-footer-star w-[32px] sm:w-[40px] h-auto"
           />
         </div>
 

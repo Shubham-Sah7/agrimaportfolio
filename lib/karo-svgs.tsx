@@ -3,9 +3,11 @@ import React from "react";
 export function AgrimaWordmark({
   color = "#000000",
   className = "",
+  showCat = true,
 }: {
   color?: string;
   className?: string;
+  showCat?: boolean;
 }) {
   return (
     <span
@@ -14,7 +16,9 @@ export function AgrimaWordmark({
       aria-label="AGRIMA"
     >
       <span className="text-[1.9em]">AGRIMA</span>
-      <AgrimaMarkSvg color={color} className="w-[1.5em] h-[1.5em]" />
+      {showCat && (
+        <AgrimaMarkSvg color={color} className="w-[1.5em] h-[1.5em]" />
+      )}
     </span>
   );
 }

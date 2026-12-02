@@ -99,7 +99,7 @@ export function Preloader() {
           <img
             src="/images/agrima-cat.jpg"
             alt="Agrima Cat Mascot"
-            className={`w-[116px] h-[116px] landscape:w-[9.5svw] landscape:h-[9.5svw] object-contain mix-blend-multiply transition-transform duration-150 ${
+            className={`w-[116px] h-[116px] lg:w-[9.5svw] lg:h-[9.5svw] object-contain mix-blend-multiply transition-transform duration-150 ${
               wink ? "-translate-y-1 scale-[1.03]" : "translate-y-0 scale-100"
             }`}
           />

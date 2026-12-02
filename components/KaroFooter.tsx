@@ -22,8 +22,8 @@ const FLOATING_NOTES = [
     text: "Campaigns, events, packaging & memorable brand worlds.",
   },
   {
-    tag: "NO AI SLOP",
-    text: "My marketing brain + AI. In that order.",
+    tag: "STORYTELLING",
+    text: "Strategy, narratives & creative direction that stick.",
   },
 ];
 
@@ -61,13 +61,24 @@ export function KaroFooter() {
       }
     }, blueSectionRef);
 
-    return () => ctx.revert();
+    const onResize = () => {
+      if (window.innerWidth < 1024) {
+        if (cardRef.current) gsap.set(cardRef.current, { clearProps: "transform" });
+        if (cardInnerRef.current) gsap.set(cardInnerRef.current, { clearProps: "transform" });
+      }
+    };
+    window.addEventListener("resize", onResize, { passive: true });
+
+    return () => {
+      window.removeEventListener("resize", onResize);
+      ctx.revert();
+    };
   }, []);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!hoverAreaRef.current || !cardRef.current || !cardInnerRef.current)
       return;
-    if (window.innerWidth <= window.innerHeight) return;
+    if (window.innerWidth < 1024) return;
 
     const areaRect = hoverAreaRef.current.getBoundingClientRect();
     const relX = e.clientX - areaRect.left - areaRect.width / 2;
@@ -150,24 +161,24 @@ export function KaroFooter() {
         id="contact"
         ref={blueSectionRef}
         onClick={() => setNoteIdx((i) => (i + 1) % FLOATING_NOTES.length)}
-        className="relative overflow-hidden bg-[#0012FF] text-white px-(--grid-margin) pt-[28px] pb-[2.68svh] uppercase select-none"
+        className="relative overflow-hidden bg-[#0012FF] text-white px-(--grid-margin) pt-10 lg:pt-[7svh] pb-6 lg:pb-[4svh] uppercase select-none"
       >
         <div
           ref={hoverAreaRef}
           onMouseMove={handleMouseMove}
           onMouseLeave={handleMouseLeave}
-          className="relative flex flex-col items-center justify-center py-[3svh] landscape:py-[2svh]"
+          className="relative flex flex-col items-center justify-center py-4 lg:py-[2svh]"
         >
-          <h2 className="w-full text-center font-bold text-[19vw] landscape:text-[13.5svw] leading-[0.8] tracking-normal uppercase">
+          <h2 className="w-full text-center font-bold text-[14.2vw] sm:text-[15.5vw] lg:text-[13.5svw] leading-[0.82] lg:leading-[0.8] tracking-[-0.03em] lg:tracking-normal uppercase">
             I THINK THIS
             <br />
             HAS POTENTIAL
           </h2>
 
-          {/* Interactive Floating Editorial Note Card (GSAP weighted tracking + counter parallax) */}
+          {/* Interactive Floating Editorial Note Card (GSAP weighted tracking + counter parallax on desktop; stacked cleanly on mobile) */}
           <div
             ref={cardRef}
-            className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[56svw] landscape:w-[19svw] bg-white text-black rounded-[28px] p-5 shadow-2xl border border-black overflow-hidden will-change-transform"
+            className="pointer-events-none mt-5 mx-auto w-[90%] max-w-[320px] lg:mt-0 lg:absolute lg:top-1/2 lg:left-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2 lg:w-[19svw] bg-white text-black rounded-[22px] lg:rounded-[28px] p-4 lg:p-5 shadow-2xl border border-black overflow-hidden will-change-transform"
           >
             <div ref={cardInnerRef} className="will-change-transform">
               <p className="text-details font-bold text-[#0012FF] tracking-tight">
@@ -183,7 +194,7 @@ export function KaroFooter() {
           </div>
         </div>
 
-        <p className="mx-auto mt-[1.5svh] mb-[4svh] text-center text-small-p landscape:text-xsmall-p landscape:w-5/15 leading-[1.2] tracking-tight">
+        <p className="mx-auto mt-4 lg:mt-[1.5svh] mb-7 lg:mb-[4svh] text-center text-[13px] sm:text-small-p lg:text-xsmall-p lg:w-5/15 leading-[1.3] tracking-tight break-words">
           <strong>(US, I MEAN.)</strong> — REACH OUT AT{" "}
           <a
             href={`mailto:${PORTFOLIO_COPY.contact.email}`}
@@ -197,16 +208,20 @@ export function KaroFooter() {
 
         {/* Bottom Inquiry Input + Direct Drawer Trigger */}
         <div
-          className="flex flex-col landscape:flex-row landscape:justify-between landscape:items-end gap-4"
+          className="flex flex-col lg:flex-row lg:justify-between lg:items-end gap-5 lg:gap-4"
           onClick={(e) => e.stopPropagation()}
         >
           <form
             ref={formElRef}
             onSubmit={handleQuickSubmit}
-            className="pseudo-underline w-full landscape:w-11/16 flex items-center justify-between pb-2"
+            className="pseudo-underline w-full lg:w-11/16 flex items-center justify-between pb-2"
           >
             <input
+              id="footer-quick-email"
+              name="email"
               type="email"
+              autoComplete="email"
+              aria-label="Drop your email to talk"
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
@@ -215,18 +230,18 @@ export function KaroFooter() {
                   ? "GOT IT — AGRIMA WILL REPLY SOON ✓"
                   : "Drop your email to talk"
               }
-              className="w-full bg-transparent text-xl landscape:text-title-xl font-normal leading-[0.95] tracking-normal text-white placeholder:text-white/90 focus:outline-none normal-case"
+              className="w-full bg-transparent text-[18px] sm:text-xl lg:text-title-xl font-normal leading-[1.1] lg:leading-[0.95] tracking-normal text-white placeholder:text-white/90 focus:outline-none normal-case"
             />
             <button
               type="submit"
               aria-label="Send email"
               className="ml-3 shrink-0 hover:translate-x-1 transition-transform"
             >
-              <NewsletterArrowSvg className="w-[34px] h-[34px] landscape:w-[55px] landscape:h-[55px]" />
+              <NewsletterArrowSvg className="w-[28px] h-[28px] sm:w-[34px] sm:h-[34px] lg:w-[55px] lg:h-[55px]" />
             </button>
           </form>
 
-          <div className="flex w-full landscape:w-4/16 justify-between text-details tracking-tight">
+          <div className="flex flex-wrap w-full lg:w-4/16 justify-between gap-2 text-details tracking-tight">
             <span>© AGRIMA DWIVEDI</span>
             <button
               type="button"
@@ -243,8 +258,8 @@ export function KaroFooter() {
       <FuzzyCritterFooter
         wordmark="AGRIMA"
         name={PORTFOLIO_COPY.name}
-        tagline="A tasteful marketer who understands user funnels and helps your brand get discovered, remembered, and loved."
-        copyright="© 2026 AGRIMA DWIVEDI · A TASTEFUL MARKETER"
+        tagline="Growth, positioning & brand storytelling for ambitious teams."
+        copyright="© 2026 AGRIMA DWIVEDI · BRAND & GROWTH"
         dropLabel="Drop the critters again"
         useNativeGrabCursor={false}
         onCritterHoverChange={handleCritterHover}

@@ -19,7 +19,6 @@ import {
 import { useKaro } from "./KaroContext";
 import { PillButton } from "./PillButton";
 import { PORTFOLIO_COPY } from "@/lib/agrima-data";
-import { AgrimaMarkSvg } from "@/lib/karo-svgs";
 
 interface DiaryTileMeta {
   id: string;
@@ -30,57 +29,57 @@ interface DiaryTileMeta {
 
 const DIARY_TILES: DiaryTileMeta[] = [
   {
-    id: "funnels",
-    label: "01 / GET FOUND",
-    caption: "SEO & GEO growth consulting sessions",
-    proofId: "traffic-case-studies",
+    id: "skyline-dusk",
+    label: "SKYLINE NOTES",
+    caption: "Global travel & brand perspective",
+    proofId: "gff-landing-page",
   },
   {
     id: "hi-agrima",
-    label: "TASTEFUL MARKETER",
-    caption: "Brand storytelling & user-funnel clarity",
+    label: "HI, I’M AGRIMA",
+    caption: "Growth, positioning & brand storytelling",
     proofId: "bl-pr-video",
   },
   {
-    id: "search-strikes",
-    label: "PIPELINE GROWTH",
-    caption: "Google & AI search compounding visibility",
+    id: "hammock-coffee",
+    label: "MORNING STRATEGY",
+    caption: "Marketing brain + clarity before tactics",
     proofId: "traffic-case-studies",
   },
   {
     id: "make-a-case",
     label: "02 / MAKE YOUR CASE",
-    caption: "Positioning, Bluelearn PR & landing copy",
+    caption: "Bluelearn PR narrative & launch craft",
     proofId: "bl-pr-video",
   },
   {
-    id: "gff-poster",
-    label: "EXPERIENCE DESIGN",
-    caption: "Discovered · Remembered · Loved",
+    id: "verandah-pause",
+    label: "WORK OF A LIFETIME",
+    caption: "Personal more than productive",
     proofId: "gff-booth-merch",
   },
   {
-    id: "no-slop",
-    label: "ANTI-SLOP",
-    caption: "Marketing brain + AI. In that order.",
+    id: "taste-first",
+    label: "BRAND VOICE",
+    caption: "Taste & narrative over templates.",
     proofId: "gff-landing-page",
   },
   {
-    id: "craft-desk",
-    label: "03 / MAKE IT LOVED",
-    caption: "GFF booth, merch & tactile packaging",
-    proofId: "gff-booth-merch",
+    id: "boss-cats",
+    label: "DESK SUPERVISORS",
+    caption: "Studio co-founders watching every funnel audit",
+    proofId: "newsletter-system",
   },
   {
-    id: "funnel-reset",
-    label: "GFF LANDING",
-    caption: "Sharp conversion messaging for event traffic",
-    proofId: "gff-landing-page",
+    id: "story-growth",
+    label: "LIFE & WORK DIARIES",
+    caption: "Honest storytelling across every medium",
+    proofId: "linkedin-growth",
   },
   {
-    id: "linkedin-pop",
-    label: "12.7K LINKEDIN",
-    caption: "Organic viral storytelling & newsletter systems",
+    id: "golden-hour",
+    label: "AGRIMA DWIVEDI",
+    caption: "180K B2B LinkedIn & 9.78M search impressions",
     proofId: "linkedin-growth",
   },
 ];
@@ -103,9 +102,9 @@ export function DiariesWindowSection() {
   return (
     <section
       aria-label="Agrima Marketing Diaries Preview Window"
-      className="relative z-10 px-(--grid-margin) py-[5svh] landscape:py-[8svh]"
+      className="relative z-10 px-(--grid-margin) pt-12 pb-8 sm:pt-16 sm:pb-10 lg:pt-[9svh] lg:pb-[6svh]"
     >
-      <div className="mx-auto w-full landscape:w-[36svw] mb-[4svh] text-small-p tracking-tight uppercase">
+      <div className="mx-auto w-full sm:w-[440px] lg:w-[36svw] mb-8 lg:mb-[6svh] text-[11px] sm:text-small-p tracking-tight uppercase">
         <h2 className="with-block-pseudo with-brackets karo-bracket-header">
           <span className="karo-bracket-label inline-block overflow-hidden">
             FIELD NOTES · VISUAL DIARIES
@@ -208,12 +207,12 @@ export function DiariesWindowSection() {
         {/* White Preview Canvas Body */}
         <div
           className={`bg-white transition-all duration-300 ${
-            zoomTight ? "p-3 sm:p-5" : "p-6 sm:p-10 landscape:p-14"
+            zoomTight ? "p-2.5 sm:p-5" : "p-3 sm:p-10 lg:p-14"
           }`}
         >
           {/* Exact 3x3 Square Collage Grid */}
           <div className="mx-auto max-w-[660px] grid grid-cols-3 gap-[5px] sm:gap-[8px]">
-            {/* TILE 1: Twilight Street / Studio Loft Mood + Yellow Editorial Overlay */}
+            {/* TILE 1: Waterfront Skyline at Golden Hour + Yellow Editorial Overlay */}
             <DiaryTileFrame
               meta={DIARY_TILES[0]}
               highlighted={highlightedIdx === 0}
@@ -223,19 +222,19 @@ export function DiariesWindowSection() {
               onHoverChange={(h) => setCursorHoverLabel(h ? "OPEN PROOF" : null)}
             >
               <img
-                src="/images/studio-reel-poster.jpg"
-                alt="Creative marketing desk setup"
-                className="w-full h-full object-cover object-[18%_45%] brightness-75 contrast-115 scale-110 group-hover:scale-120 transition-transform duration-500"
+                src="/images/agrima/skyline.jpg"
+                alt="Agrima Dwivedi overlooking the skyline at dusk"
+                className="w-full h-full object-cover object-[35%_52%] scale-105 group-hover:scale-115 transition-transform duration-500"
               />
-              <div className="absolute inset-0 bg-gradient-to-b from-[#0012FF]/45 via-transparent to-black/60" />
-              <p className="absolute top-[16%] inset-x-3 text-center font-serif italic text-[11px] sm:text-[14px] leading-[1.08] text-[#F7C948] drop-shadow">
-                get in, we&apos;re fixing
+              <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/35" />
+              <p className="absolute top-[14%] inset-x-3 text-center font-serif italic text-[11px] sm:text-[14px] leading-[1.08] text-[#F7C948] drop-shadow">
+                making brands
                 <br />
-                your user funnels
+                hard to ignore
               </p>
             </DiaryTileFrame>
 
-            {/* TILE 2: Iconic Electric Cobalt #0012FF "Hi, i'm agrima*" Card */}
+            {/* TILE 2: Iconic Electric Cobalt #0012FF "Hi, i'm agrima*" Card with Real Portrait */}
             <DiaryTileFrame
               meta={DIARY_TILES[1]}
               highlighted={highlightedIdx === 1}
@@ -245,26 +244,28 @@ export function DiariesWindowSection() {
               onHoverChange={(h) => setCursorHoverLabel(h ? "OPEN PROOF" : null)}
             >
               <div className="w-full h-full bg-[#0012FF] p-3 sm:p-4 flex flex-col justify-between text-white relative overflow-hidden">
-                <div className="mt-2 sm:mt-4 z-10">
+                <div className="mt-1 sm:mt-3 z-10">
                   <span className="block font-serif italic text-[26px] sm:text-[42px] leading-[0.8] tracking-[-0.04em]">
                     Hi,
                   </span>
-                  <div className="mt-1 sm:mt-2 flex items-baseline gap-1 font-bold text-[15px] sm:text-[23px] leading-none tracking-[-0.06em]">
+                  <div className="mt-1 sm:mt-2 flex items-baseline gap-0.5 sm:gap-1 font-bold text-[11px] sm:text-[23px] leading-none tracking-[-0.06em]">
                     <span>i&apos;m</span>
-                    <span className="bg-black text-white px-1.5 py-0.5 inline-block">
+                    <span className="bg-black text-white px-1 sm:px-1.5 py-0.5 inline-block">
                       agrima*
                     </span>
                   </div>
                 </div>
-                <img
-                  src="/images/agrima-hero.jpg"
-                  alt=""
-                  className="pointer-events-none absolute -right-4 -bottom-4 w-[58%] h-[58%] object-contain opacity-90 mix-blend-screen grayscale contrast-150 group-hover:scale-105 transition-transform duration-500"
-                />
+                <div className="pointer-events-none absolute -right-2 -bottom-2 w-[54%] aspect-square rounded-full border-2 border-white overflow-hidden shadow-lg group-hover:scale-105 transition-transform duration-500">
+                  <img
+                    src="/images/agrima/golden-hour.jpg"
+                    alt="Agrima Dwivedi portrait"
+                    className="w-full h-full object-cover object-top"
+                  />
+                </div>
               </div>
             </DiaryTileFrame>
 
-            {/* TILE 3: Sunlit Garment & Brand World + Translucent Statement */}
+            {/* TILE 3: Morning Coffee in Hammock + Translucent Overlay */}
             <DiaryTileFrame
               meta={DIARY_TILES[2]}
               highlighted={highlightedIdx === 2}
@@ -274,19 +275,19 @@ export function DiariesWindowSection() {
               onHoverChange={(h) => setCursorHoverLabel(h ? "OPEN PROOF" : null)}
             >
               <img
-                src="/images/studio-reel-poster.jpg"
-                alt="Cobalt and cream studio wardrobe"
-                className="w-full h-full object-cover object-[22%_52%] scale-125 group-hover:scale-135 transition-transform duration-500"
+                src="/images/agrima/hammock-coffee.jpg"
+                alt="Agrima smiling with morning coffee in a hammock"
+                className="w-full h-full object-cover object-top scale-105 group-hover:scale-115 transition-transform duration-500"
               />
-              <div className="absolute inset-0 bg-black/20" />
-              <div className="absolute inset-0 flex flex-col items-center justify-center p-2 text-center text-white/85 font-bold text-[12px] sm:text-[18px] leading-[0.95] tracking-[-0.05em]">
-                <span>google &amp; ai</span>
-                <span>*discovery</span>
-                <span>compounds</span>
+              <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
+              <div className="absolute inset-0 flex flex-col items-start justify-end p-2.5 sm:p-3 text-left text-white/95 font-bold text-[11px] sm:text-[15px] leading-[0.95] tracking-[-0.05em] drop-shadow">
+                <span>marketing</span>
+                <span>*brain</span>
+                <span>first</span>
               </div>
             </DiaryTileFrame>
 
-            {/* TILE 4: Creative Desk + Magazine Cutout Collage Words */}
+            {/* TILE 4: Transit Focus Portrait + Magazine Cutout Words */}
             <DiaryTileFrame
               meta={DIARY_TILES[3]}
               highlighted={highlightedIdx === 3}
@@ -296,26 +297,26 @@ export function DiariesWindowSection() {
               onHoverChange={(h) => setCursorHoverLabel(h ? "OPEN PROOF" : null)}
             >
               <img
-                src="/images/studio-reel-poster.jpg"
-                alt="Agrima desk working session"
-                className="w-full h-full object-cover object-[56%_58%] scale-150 group-hover:scale-160 transition-transform duration-500"
+                src="/images/agrima/transit.jpg"
+                alt="Agrima Dwivedi candid portrait while traveling"
+                className="w-full h-full object-cover object-[50%_38%] scale-105 group-hover:scale-115 transition-transform duration-500"
               />
               <div className="absolute inset-0 bg-black/15" />
-              <span className="absolute top-3 left-2 bg-white text-black font-bold text-[11px] sm:text-[15px] px-1.5 py-0.5 tracking-tight -rotate-3 shadow">
+              <span className="absolute top-2 left-1.5 sm:top-3 sm:left-2 bg-white text-black font-bold text-[9px] sm:text-[15px] px-1 sm:px-1.5 py-0.5 tracking-tight -rotate-3 shadow">
                 make
               </span>
-              <span className="absolute top-3 right-6 bg-white text-black font-bold text-[11px] sm:text-[15px] px-1.5 py-0.5 tracking-tight rotate-3 shadow">
+              <span className="absolute top-2 right-7 sm:top-3 sm:right-9 bg-white text-black font-bold text-[9px] sm:text-[15px] px-1 sm:px-1.5 py-0.5 tracking-tight rotate-3 shadow">
                 a
               </span>
-              <span className="absolute bottom-3 left-2 bg-[#0012FF] text-white font-bold text-[10px] sm:text-[13px] px-1.5 py-0.5 tracking-tight rotate-2 shadow">
+              <span className="absolute bottom-2 left-1.5 sm:bottom-3 sm:left-2 bg-[#0012FF] text-white font-bold text-[9px] sm:text-[13px] px-1 sm:px-1.5 py-0.5 tracking-tight rotate-2 shadow">
                 tasteful
               </span>
-              <span className="absolute bottom-3 right-2 bg-white text-black font-bold text-[11px] sm:text-[14px] px-1.5 py-0.5 tracking-tight -rotate-2 shadow">
+              <span className="absolute bottom-2 right-1.5 sm:bottom-3 sm:right-2 bg-white text-black font-bold text-[9px] sm:text-[14px] px-1 sm:px-1.5 py-0.5 tracking-tight -rotate-2 shadow">
                 case
               </span>
             </DiaryTileFrame>
 
-            {/* TILE 5: Architectural Crimson & Cobalt Exhibition Placard */}
+            {/* TILE 5: Verandah Mirror Candid + Editorial Stamp */}
             <DiaryTileFrame
               meta={DIARY_TILES[4]}
               highlighted={highlightedIdx === 4}
@@ -324,32 +325,19 @@ export function DiariesWindowSection() {
               onOpen={() => openProofById(DIARY_TILES[4].proofId)}
               onHoverChange={(h) => setCursorHoverLabel(h ? "OPEN PROOF" : null)}
             >
-              <div className="w-full h-full bg-[#E5DEC9] relative flex items-center justify-center p-3 overflow-hidden">
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-x-0 bottom-0 h-1/3 bg-[#CFC7B0] border-t border-black/10"
+              <div className="w-full h-full bg-[#E5DEC9] relative overflow-hidden">
+                <img
+                  src="/images/agrima/verandah.jpg"
+                  alt="Agrima on a palm-lined verandah"
+                  className="w-full h-full object-cover object-[50%_30%] group-hover:scale-105 transition-transform duration-500"
                 />
-                <div className="relative z-10 w-[86%] aspect-[1.5/1] bg-[#A60A14] border border-black/30 shadow-xl -rotate-2 flex flex-col items-center justify-center p-2 text-center text-white group-hover:rotate-0 transition-transform duration-500">
-                  <span className="text-[7px] sm:text-[9px] font-bold tracking-[0.08em] uppercase text-white/90">
-                    GLOBAL FINTECH FEST · GFF
-                  </span>
-                  <div className="my-1 sm:my-1.5 flex items-center justify-center gap-2">
-                    <AgrimaMarkSvg
-                      color="#FFFFFF"
-                      className="w-5 h-5 sm:w-7 sm:h-7"
-                    />
-                    <span className="text-[11px] sm:text-[15px] font-bold tracking-[-0.04em] uppercase">
-                      MAKE IT LOVED
-                    </span>
-                  </div>
-                  <span className="text-[7px] sm:text-[8px] uppercase tracking-wider text-white/80">
-                    BOOTH · MERCH · DIRECTION
-                  </span>
-                </div>
+                <span className="absolute bottom-2 left-2 bg-black text-white text-[8px] sm:text-[10px] font-bold uppercase tracking-tight px-1.5 py-0.5 transition-opacity duration-200 group-hover:opacity-0">
+                  WORK OF A LIFETIME
+                </span>
               </div>
             </DiaryTileFrame>
 
-            {/* TILE 6: Iconic Deep Crimson #78040C + Electric Cobalt #0012FF Typographic Tile */}
+            {/* TILE 6: Iconic Deep Crimson #78040C + Soft Cobalt Typographic Tile */}
             <DiaryTileFrame
               meta={DIARY_TILES[5]}
               highlighted={highlightedIdx === 5}
@@ -359,15 +347,15 @@ export function DiariesWindowSection() {
               onHoverChange={(h) => setCursorHoverLabel(h ? "OPEN PROOF" : null)}
             >
               <div className="w-full h-full bg-[#78040C] flex items-center justify-center p-2 text-center">
-                <span className="text-[#0012FF] font-bold text-[18px] sm:text-[28px] leading-[0.86] tracking-[-0.08em] group-hover:scale-105 transition-transform duration-300">
-                  slop never
+                <span className="text-[#8CA4FF] font-bold text-[18px] sm:text-[28px] leading-[0.86] tracking-[-0.08em] group-hover:scale-105 transition-transform duration-300">
+                  taste over
                   <br />
-                  makes it
+                  templates
                 </span>
               </div>
             </DiaryTileFrame>
 
-            {/* TILE 7: Tactile Still Life (Chrome Sculpture Detail + Brand Gems) */}
+            {/* TILE 7: Agrima's Two Real Black Cats on Wooden Desk */}
             <DiaryTileFrame
               meta={DIARY_TILES[6]}
               highlighted={highlightedIdx === 6}
@@ -376,21 +364,18 @@ export function DiariesWindowSection() {
               onOpen={() => openProofById(DIARY_TILES[6].proofId)}
               onHoverChange={(h) => setCursorHoverLabel(h ? "OPEN PROOF" : null)}
             >
-              <div className="w-full h-full bg-[#F2ECE1] relative overflow-hidden">
+              <div className="w-full h-full bg-[#2A1D16] relative overflow-hidden">
                 <img
-                  src="/images/agrima-hero.jpg"
-                  alt="Sculptural liquid chrome form"
-                  className="w-full h-full object-cover object-[40%_32%] scale-125 mix-blend-multiply contrast-115 group-hover:scale-135 transition-transform duration-500"
+                  src="/images/agrima/cats-desk.jpg"
+                  alt="Agrima's two black cats perched on her wooden work desk"
+                  className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                 />
-                {/* Tactile primary color dots echoing the craft collage tile */}
-                <span className="absolute top-[22%] left-[24%] w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#0012FF] shadow-sm" />
-                <span className="absolute top-[38%] right-[22%] w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#F7C948] shadow-sm" />
-                <span className="absolute bottom-[28%] left-[34%] w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#FC3B2F] shadow-sm" />
-                <span className="absolute bottom-[18%] right-[28%] w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#32B763] shadow-sm" />
+                <span className="absolute top-[14%] left-[12%] w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#0012FF] shadow-sm" />
+                <span className="absolute bottom-[16%] right-[14%] w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#F7C948] shadow-sm" />
               </div>
             </DiaryTileFrame>
 
-            {/* TILE 8: Pinboard Audit Collage ("the / perfect / funnel / reset") */}
+            {/* TILE 8: Mirror Peace-Sign Selfie + Cutout Editorial Notes */}
             <DiaryTileFrame
               meta={DIARY_TILES[7]}
               highlighted={highlightedIdx === 7}
@@ -399,52 +384,25 @@ export function DiariesWindowSection() {
               onOpen={() => openProofById(DIARY_TILES[7].proofId)}
               onHoverChange={(h) => setCursorHoverLabel(h ? "OPEN PROOF" : null)}
             >
-              <div className="w-full h-full bg-[#DCD6CA] relative p-2 sm:p-3 overflow-hidden">
-                <div className="grid grid-cols-2 gap-1.5 h-full opacity-90">
-                  <div className="bg-white border border-black/15 p-1 flex flex-col justify-between">
-                    <span className="text-[7px] font-bold text-[#0012FF]">
-                      [01]
-                    </span>
-                    <span className="text-[8px] font-bold uppercase leading-none">
-                      GEO
-                    </span>
-                  </div>
-                  <div className="bg-[#0012FF] text-white p-1 flex flex-col justify-between">
-                    <span className="text-[7px] font-bold">[02]</span>
-                    <span className="text-[8px] font-bold uppercase leading-none">
-                      COPY
-                    </span>
-                  </div>
-                  <div className="bg-[#18181B] text-white p-1 flex flex-col justify-between">
-                    <span className="text-[7px] font-bold text-[#7D95FF]">
-                      [03]
-                    </span>
-                    <span className="text-[8px] font-bold uppercase leading-none">
-                      GFF
-                    </span>
-                  </div>
-                  <div className="bg-white border border-black/15 p-1 flex flex-col justify-between">
-                    <span className="text-[7px] font-bold text-[#0012FF]">
-                      [04]
-                    </span>
-                    <span className="text-[8px] font-bold uppercase leading-none">
-                      LEAKS
-                    </span>
-                  </div>
-                </div>
-                <span className="absolute top-[12%] left-[12%] text-[#0012FF] font-bold text-[10px] sm:text-[13px] tracking-tight">
-                  the
+              <div className="w-full h-full bg-[#DCD6CA] relative overflow-hidden">
+                <img
+                  src="/images/agrima/mirror-peace.jpg"
+                  alt="Agrima taking a casual mirror selfie with a peace sign"
+                  className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                />
+                <span className="absolute top-[12%] left-[10%] bg-white/90 px-1 text-[#0012FF] font-bold text-[10px] sm:text-[13px] tracking-tight">
+                  story
                 </span>
-                <span className="absolute top-[42%] left-[8%] text-[#0012FF] font-bold text-[10px] sm:text-[13px] tracking-tight">
-                  funnel
+                <span className="absolute top-[42%] left-[8%] bg-white/90 px-1 text-[#0012FF] font-bold text-[10px] sm:text-[13px] tracking-tight">
+                  growth
                 </span>
-                <span className="absolute bottom-[14%] right-[14%] text-[#0012FF] font-bold text-[10px] sm:text-[13px] tracking-tight">
-                  reset
+                <span className="absolute bottom-[14%] right-[10%] bg-white/90 px-1 text-[#0012FF] font-bold text-[10px] sm:text-[13px] tracking-tight">
+                  taste
                 </span>
               </div>
             </DiaryTileFrame>
 
-            {/* TILE 9: Bright Studio White Cyclorama Cobalt Pop */}
+            {/* TILE 9: Sunlit Golden-Hour Park Portrait + Brand Stamp */}
             <DiaryTileFrame
               meta={DIARY_TILES[8]}
               highlighted={highlightedIdx === 8}
@@ -453,15 +411,14 @@ export function DiariesWindowSection() {
               onOpen={() => openProofById(DIARY_TILES[8].proofId)}
               onHoverChange={(h) => setCursorHoverLabel(h ? "OPEN PROOF" : null)}
             >
-              <div className="w-full h-full bg-[#F7F8FA] relative flex flex-col items-center justify-center p-2 overflow-hidden">
-                <div className="w-10 h-10 sm:w-14 sm:h-14 rounded-none bg-[#0012FF] -rotate-6 flex items-center justify-center shadow-md group-hover:rotate-0 transition-transform duration-300">
-                  <AgrimaMarkSvg
-                    color="#FFFFFF"
-                    className="w-6 h-6 sm:w-8 sm:h-8"
-                  />
-                </div>
-                <span className="mt-2 sm:mt-3 bg-black text-white text-[8px] sm:text-[10px] font-bold uppercase tracking-tight px-1.5 py-0.5">
-                  12.7K · LINKEDIN
+              <div className="w-full h-full bg-[#F7F8FA] relative overflow-hidden">
+                <img
+                  src="/images/agrima/golden-hour.jpg"
+                  alt="Agrima Dwivedi smiling outdoors in golden hour sunlight"
+                  className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                />
+                <span className="absolute bottom-2 right-2 bg-[#0012FF] text-white text-[7px] sm:text-[10px] font-bold uppercase tracking-tight px-1 sm:px-1.5 py-0.5 shadow transition-opacity duration-200 group-hover:opacity-0">
+                  BRAND &amp; GROWTH
                 </span>
               </div>
             </DiaryTileFrame>

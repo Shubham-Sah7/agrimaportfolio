@@ -69,11 +69,11 @@ export type FuzzyCritterFooterProps = {
 const CSS =
   ".fcf-root{position:relative;overflow:hidden;width:100%;box-sizing:border-box;padding:64px var(--grid-margin,20px) 0;border-top:1px solid #000000;background:var(--color-background,#ffffff);color:var(--color-foreground,#000000);font-family:'Helvetica','Helvetica Neue',Arial,sans-serif;-webkit-font-smoothing:antialiased}" +
   ".fcf-root *,.fcf-root *::before,.fcf-root *::after{box-sizing:border-box}" +
-  ".fcf-top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,2fr);gap:48px}" +
+  ".fcf-top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:48px;align-items:start}" +
   ".fcf-eyebrow{margin:0 0 8px;font-size:12px;line-height:1.1;font-weight:700;letter-spacing:-0.02em;text-transform:uppercase;color:#0012FF}" +
   ".fcf-name{margin:0;font-size:clamp(22px,2vw,30px);line-height:0.95;font-weight:700;letter-spacing:-0.05em;text-transform:uppercase}" +
   ".fcf-tag{margin:10px 0 0;max-width:34ch;font-size:14px;line-height:1.35;letter-spacing:-0.02em;color:var(--color-muted-foreground,#2c2c2c)}" +
-  ".fcf-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}" +
+  ".fcf-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}" +
   ".fcf-ct{margin:0 0 14px;font-size:12px;line-height:1.2;font-weight:700;letter-spacing:-0.02em;text-transform:uppercase;color:#0012FF}" +
   ".fcf-list{margin:0;padding:0;list-style:none}" +
   ".fcf-list li{margin:0;line-height:1.3}" +
@@ -87,7 +87,7 @@ const CSS =
   ".fcf-legal .fcf-link:hover{color:#0012FF}" +
   ".fcf-again{display:inline-flex;align-items:center;gap:6px;margin:0;padding:4px 10px;border:1px solid #000000;border-radius:9999px;background:#ffffff;font:inherit;font-weight:700;line-height:inherit;color:#000000;cursor:pointer;transition:background-color .2s ease,color .2s ease,border-color .2s ease}" +
   ".fcf-again:hover{background:#0012FF;border-color:#0012FF;color:#ffffff}" +
-  ".fcf-word{position:relative;z-index:1;display:block;left:50%;width:max-content;margin:clamp(48px,7vw,110px) 0 0;padding:0 .065em .05em 0;transform:translateX(-50%);font-size:22vw;font-weight:700;letter-spacing:-0.08em;line-height:0.78;white-space:nowrap;color:#0012FF;user-select:none;-webkit-user-select:none}" +
+  ".fcf-word{position:relative;z-index:1;display:block;left:50%;width:max-content;margin:clamp(36px,7vw,110px) 0 0;padding:0 .065em .05em 0;transform:translateX(-50%);font-size:clamp(42px,20.5vw,22vw);font-weight:700;letter-spacing:-0.08em;line-height:0.78;white-space:nowrap;color:#0012FF;user-select:none;-webkit-user-select:none}" +
   ".fcf-ch{display:inline-block;transform-origin:50% 0}" +
   ".fcf-stage{position:absolute;left:0;right:0;top:0;bottom:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .4s ease}" +
   ".fcf-stage.fcf-ready{opacity:1}" +
@@ -101,26 +101,17 @@ const CSS =
   ".fcf-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}" +
   "@media (hover:hover) and (pointer:fine){.fcf-root.fcf-native-grab.fcf-over{cursor:grab}}" +
   ".fcf-root.fcf-native-grab.fcf-grab,.fcf-root.fcf-native-grab.fcf-grab *{cursor:grabbing !important}.fcf-root.fcf-grab,.fcf-root.fcf-grab *{user-select:none;-webkit-user-select:none}" +
-  "@media (max-width:760px){.fcf-top{grid-template-columns:minmax(0,1fr);gap:36px}.fcf-cols{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px}}" +
+  "@media (max-width:760px){.fcf-root{padding-top:44px}.fcf-top{grid-template-columns:minmax(0,1fr);gap:32px}.fcf-cols{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}}" +
+  "@media (max-width:480px){.fcf-cols{grid-template-columns:minmax(0,1fr);gap:24px}.fcf-bottom{flex-direction:column;align-items:flex-start;gap:14px;margin-top:36px}.fcf-word{font-size:clamp(42px,19.5vw,21vw)}}" +
   "@media (prefers-reduced-motion:reduce){.fcf-stage,.fcf-link,.fcf-again{transition:none}}";
 
 const DEFAULT_COLUMNS: FooterColumn[] = [
   {
-    title: "[ SERVICES ]",
+    title: "[ EXPLORE ]",
     links: [
-      { label: "01 / Get Found", href: "/#services" },
-      { label: "02 / Make Your Case", href: "/#services" },
-      { label: "03 / Make It Loved", href: "/#services" },
-      { label: "Proof of Work", href: "/work" },
-    ],
-  },
-  {
-    title: "[ PORTFOLIO ]",
-    links: [
-      { label: "About Me", href: "/#about" },
-      { label: "Testimonials", href: "/#testimonials" },
+      { label: "Services", href: "/#services" },
+      { label: "My Work", href: "/work" },
       { label: "Resume", href: "/resume" },
-      { label: "Talk to Me", href: "/contact" },
     ],
   },
   {
@@ -129,16 +120,11 @@ const DEFAULT_COLUMNS: FooterColumn[] = [
       { label: "LinkedIn", href: PORTFOLIO_COPY.contact.linkedin },
       { label: "Twitter", href: PORTFOLIO_COPY.contact.twitter },
       { label: "Email", href: `mailto:${PORTFOLIO_COPY.contact.email}` },
-      { label: "Case Studies", href: "/work" },
     ],
   },
 ];
 
-const DEFAULT_LEGAL: FooterLink[] = [
-  { label: "Work", href: "/work" },
-  { label: "Resume", href: "/resume" },
-  { label: "Talk to Me", href: "/contact" },
-];
+const DEFAULT_LEGAL: FooterLink[] = [];
 
 const DEFAULT_CRITTERS: Critter[] = [
   { shape: "cloud", colors: ["#0012FF", "#7D95FF"], eyes: "dashes", size: 1.08 },
@@ -588,7 +574,7 @@ function FooterNavLink({ link }: { link: FooterLink }) {
 export default function FuzzyCritterFooter({
   wordmark = "AGRIMA",
   name = "Agrima Dwivedi",
-  tagline = "A tasteful marketer who understands user funnels and helps your brand get discovered, remembered, and loved.",
+  tagline = "Growth, positioning, and brand storytelling for ambitious teams.",
   columns = DEFAULT_COLUMNS,
   legal = DEFAULT_LEGAL,
   copyright = "© 2026 Agrima Dwivedi",
